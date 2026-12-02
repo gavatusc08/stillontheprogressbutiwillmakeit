@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduReach | Offline-First Modular E-Learning Repository | SDG 4: Quality Education</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" aria-label="EduReach Home">EduReach</a>
+            <span class="badge-pwa">Offline-Ready</span>
+        </div>
+
+        <!-- Live Network Status Indicator (updated via JS navigator.onLine) -->
+        <div id="network-status" class="status-indicator online" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Online • Ready to Download</span>
+        </div>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module.html">Modules</a></li>
+                <li><a href="library.html">My Downloads</a></li>
+                <li><a href="howitworks.html">How It Works</a></li>
+                <li>
+                    <button type="button" id="install-pwa-btn" class="btn-cta" hidden>
+                        Install App
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+      <!-- Local Offline Library & Storage Manager -->
+        <section id="offline-library" class="offline-library">
+            <h2>My Offline Library</h2>
+            <p class="section-subtitle">Manage modules stored on your device and sync quiz progress when signal returns.</p>
+
+            <div class="storage-panel">
+                <div class="storage-info">
+                    <label for="storage-meter">Device Storage Used by EduReach:</label>
+                    <progress id="storage-meter" value="0" max="100">0%</progress>
+                    <span id="storage-text">0 MB cached (0 modules saved)</span>
+                </div>
+                <div class="storage-controls">
+                    <button type="button" id="sync-progress-btn" class="btn-secondary">
+                        Sync Quiz Progress
+                    </button>
+                    <button type="button" id="clear-cache-btn" class="btn-danger-outline">
+                        Free Up Space
+                    </button>
+                </div>
+            </div>
+
+            <div id="saved-modules-list" class="saved-list" aria-live="polite">
+                <p class="empty-state">No modules saved yet. Click <strong>Save Offline</strong> on any module above while connected.</p>
+            </div>
+        </section>
+</body>
+</html>

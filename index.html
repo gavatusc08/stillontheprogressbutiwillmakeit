@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduReach is an offline-first modular e-learning repository allowing rural students to download lightweight educational modules during intermittent connectivity.">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- PWA Manifest & App Icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <title>EduReach | Offline-First Modular E-Learning Repository | SDG 4: Quality Education</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" aria-label="EduReach Home">EduReach</a>
+            <span class="badge-pwa">Offline-Ready</span>
+        </div>
+
+        <!-- Live Network Status Indicator (updated via JS navigator.onLine) -->
+        <div id="network-status" class="status-indicator online" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Online • Ready to Download</span>
+        </div>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module.html">Modules</a></li>
+                <li><a href="library.html">My Downloads</a></li>
+                <li><a href="howitworks.html">How It Works</a></li>
+                <li>
+                    <button type="button" id="install-pwa-btn" class="btn-cta" hidden>
+                        Install App
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>SDG 4 | Quality Learning Without Constant Internet</h1>
+                <p>
+                    A lightweight e-learning repository built for rural communities. 
+                    Download compact study modules during brief connections and study 100% offline anytime.
+                </p>
+                <p>
+                    EduReach is a website where students from rural communities can learn, download
+                    and study learning modules despite intermittent or no internet connectivity, anytime, and anywhere.
+                </p>
+                <div class="hero-actions">
+                    <a href="module.html" class="btn-primary">Browse Modules</a>
+                    <a href="library.html" class="btn-secondary">Open Saved Library</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key System Highlights -->
+        <section class="system-highlights" aria-label="System Capabilities">
+            <div class="highlight-item">
+                <h3>Ultra-Lightweight</h3>
+                <p>Compressed modules (1–5 MB) designed for slow connections and low mobile data usage.</p>
+            </div>
+            <div class="highlight-item">
+                <h3>Resumable &amp; Modular</h3>
+                <p>Download only the subjects or lessons you need—one small package at a time.</p>
+            </div>
+            <div class="highlight-item">
+                <h3>Zero-Signal Study</h3>
+                <p>Read lessons, view diagrams, and take interactive quizzes completely offline.</p>
+            </div>
+            <div class="highlight-item">
+                <h3>Privacy Protected</h3>
+                <p>Your data and learning process are kept private and secure for you.</p>
+            </div>
+            <div class="highlight-item">
+                <h3>Hardware and Software Concepts</h3>
+                <p>Powered by cutting-edge web technologies and optimized for low-resource environments.</p>
+                <p>The application software is built with HTML, CSS, and JavaScript</p>
+            </div>
+        </section>
+</body>
+</html>

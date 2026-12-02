@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduReach | Offline-First Modular E-Learning Repository | SDG 4: Quality Education</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" aria-label="EduReach Home">EduReach</a>
+            <span class="badge-pwa">Offline-Ready</span>
+        </div>
+
+        <!-- Live Network Status Indicator (updated via JS navigator.onLine) -->
+        <div id="network-status" class="status-indicator online" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Online • Ready to Download</span>
+        </div>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module.html">Modules</a></li>
+                <li><a href="library.html">My Downloads</a></li>
+                <li><a href="howitworks.html">How It Works</a></li>
+                <li>
+                    <button type="button" id="install-pwa-btn" class="btn-cta" hidden>
+                        Install App
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+            <!-- Modular E-Learning Repository Catalog -->
+        <section id="repository" class="repository">
+            <h2>Modular Content Repository</h2>
+            <p class="section-subtitle">Select individual learning packages to cache directly onto your device.</p>
+
+            <!-- Repository Search & Subject Filter -->
+            <form class="repository-controls" role="search" aria-label="Filter learning modules">
+                <label for="module-search" class="sr-only">Search modules</label>
+                <input type="search" id="module-search" name="q" placeholder="Search by topic, grade, or keyword...">
+
+                <label for="subject-filter" class="sr-only">Filter by subject</label>
+                <select id="subject-filter" name="subject">
+                    <option value="all">All Subjects</option>
+                    <option value="math">Mathematics</option>
+                    <option value="science">Science &amp; Agriculture</option>
+                    <option value="literacy">English &amp; Literacy</option>
+                    <option value="ict">Digital Literacy</option>
+                    <option value="filipino">Filipino</option>
+                    <option value="mapeh">MAPEH</option>
+                    <option value="ap">Araling Panlipunan</option>
+                </select>
+            </form>
+
+            <div class="module-grid">
+                <!-- Module 1 -->
+                <article class="module-card" data-module-id="mod-math-01" data-size-mb="1.8">
+                    <div class="module-meta">
+                        <span class="tag-subject">Mathematics</span>
+                        <span class="tag-size" aria-label="File size 1.8 megabytes">1.8 MB</span>
+                    </div>
+                    <h3>Module 1: Practical Algebra &amp; Budgeting</h3>
+                    <p>Covers basic equations, percentages, and household/farm financial calculations.</p>
+                    <ul class="module-contents">
+                        <li>4 Text Lessons (HTML)</li>
+                        <li>Compressed SVG Diagrams</li>
+                        <li>10-Question Offline Quiz</li>
+                    </ul>
+                    <div class="module-actions">
+                        <a href="modules/math-01/index.html" class="btn-preview">Open</a>
+                        <button type="button" class="btn-download" data-id="mod-math-01" aria-pressed="false">
+                            Save Offline
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Module 2 -->
+                <article class="module-card" data-module-id="mod-sci-02" data-size-mb="2.4">
+                    <div class="module-meta">
+                        <span class="tag-subject">Science &amp; Agriculture</span>
+                        <span class="tag-size" aria-label="File size 2.4 megabytes">2.4 MB</span>
+                    </div>
+                    <h3>Module 2: Soil Health &amp; Water Conservation</h3>
+                    <p>Applied earth science lessons focused on sustainable rural farming and irrigation.</p>
+                    <ul class="module-contents">
+                        <li>5 Illustrated Guides</li>
+                        <li>Low-Bitrate Audio Summary</li>
+                        <li>Offline Self-Check</li>
+                    </ul>
+                    <div class="module-actions">
+                        <a href="modules/sci-02/index.html" class="btn-preview">Open</a>
+                        <button type="button" class="btn-download" data-id="mod-sci-02" aria-pressed="false">
+                            Save Offline
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Module 3 -->
+                <article class="module-card" data-module-id="mod-ict-01" data-size-mb="1.5">
+                    <div class="module-meta">
+                        <span class="tag-subject">Digital Literacy</span>
+                        <span class="tag-size" aria-label="File size 1.5 megabytes">1.5 MB</span>
+                    </div>
+                    <h3>Module 3: Safe Web &amp; Document Basics</h3>
+                    <p>Essential computer and smartphone skills, online safety, and digital typing practice.</p>
+                    <ul class="module-contents">
+                        <li>3 Interactive Walkthroughs</li>
+                        <li>Offline Practice Exercises</li>
+                        <li>Printable Cheat Sheet</li>
+                    </ul>
+                    <div class="module-actions">
+                        <a href="modules/ict-01/index.html" class="btn-preview">Open</a>
+                        <button type="button" class="btn-download" data-id="mod-ict-01" aria-pressed="false">
+                            Save Offline
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+</body>
+</html>

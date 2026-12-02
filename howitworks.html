@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduReach | Offline-First Modular E-Learning Repository | SDG 4: Quality Education</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" aria-label="EduReach Home">EduReach</a>
+            <span class="badge-pwa">Offline-Ready</span>
+        </div>
+
+        <!-- Live Network Status Indicator (updated via JS navigator.onLine) -->
+        <div id="network-status" class="status-indicator online" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Online • Ready to Download</span>
+        </div>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+            ☰
+        </button>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="module.html">Modules</a></li>
+                <li><a href="library.html">My Downloads</a></li>
+                <li><a href="howitworks.html">How It Works</a></li>
+                <li>
+                    <button type="button" id="install-pwa-btn" class="btn-cta" hidden>
+                        Install App
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+           <!-- How the Offline-First Workflow Works -->
+        <section id="how-it-works" class="workflow">
+            <h2>How It Works in Low-Connectivity Areas</h2>
+            <ol class="workflow-steps">
+                <li>
+                    <h3>Connect Briefly</h3>
+                    <p>Visit the site at a community hotspot, school Wi-Fi, or during brief mobile data signal.</p>
+                </li>
+                <li>
+                    <h3>Cache Small Modules</h3>
+                    <p>Save only the lessons you need. Each module is compressed to minimize data cost and battery use.</p>
+                </li>
+                <li>
+                    <h3>Study Offline &amp; Sync Later</h3>
+                    <p>Complete readings and quizzes offline. Your progress saves locally and syncs automatically next time you are online.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Module Request / Low-Bandwidth Feedback Form -->
+        <section id="request-module" class="contact">
+            <h2>Request a New Learning Module</h2>
+            <p>Need a specific grade level or subject? Submit a lightweight request (queues offline and sends once connected).</p>
+            <form action="#" method="POST" id="module-request-form">
+                <label for="topic-input">Requested Topic or Subject:</label>
+                <input type="text" id="topic-input" name="topic" placeholder="e.g., Grade 8 Biology or Basic Carpentry" required>
+
+                <label for="grade-select">Level:</label>
+                <select id="grade-select" name="level">
+                    <option value="elementary">Elementary</option>
+                    <option value="junior-high">Junior High</option>
+                    <option value="senior-high">Senior High</option>
+                    <option value="vocational">Vocational / Livelihood</option>
+                </select>
+
+                <button type="submit">Queue Request</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduReach. Lightweight Offline-First PWA for Rural Education.</p>
+        <ul class="footer-links">
+            <li><a href="#how-it-works">Data-Saver Guide</a></li>
+            <li><a href="#offline-library">Storage Settings</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+    </footer>
+
+    <!-- Noscript fallback for basic environments -->
+    <noscript>
+        <div class="noscript-banner">
+            JavaScript is disabled. You can still browse links while online, but offline caching and PWA installation require JavaScript.
+        </div>
+    </noscript>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

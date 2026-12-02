@@ -1,0 +1,369 @@
+/* =========================
+   1. Variables & Reset
+   ========================= */
+:root {
+    --primary: #2563eb;       /* Bright academic blue */
+    --primary-dark: #1d4ed8;
+    --secondary: #0f172a;     /* Deep slate/navy */
+    --bg-light: #f8fafc;
+    --bg-white: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--bg-light);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   2. Accessibility Helpers
+   ========================= */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background: var(--secondary);
+    color: var(--bg-white);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius);
+    z-index: 1000;
+    font-weight: 600;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Clear focus outlines for keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* =========================
+   3. Header & Navigation
+   ========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo a {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.75rem;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2rem;
+}
+
+nav a {
+    font-weight: 500;
+    color: var(--text-main);
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* Call-to-action button in nav */
+.btn-cta {
+    background-color: var(--primary);
+    color: var(--bg-white);
+    padding: 0.5rem 1.15rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cta:hover {
+    background-color: var(--primary-dark);
+    color: var(--bg-white);
+}
+
+/* =========================
+   4. Hero Section
+   ========================= */
+.hero {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    padding: 5rem 5%;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    color: var(--secondary);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--bg-white);
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   5. Sections & Course Grid
+   ========================= */
+section:not(.hero) {
+    padding: 4.5rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section h2 {
+    font-size: 2rem;
+    color: var(--secondary);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+}
+
+.course-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.course-card h3 {
+    color: var(--secondary);
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.course-card p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.course-card a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.course-card a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   6. About & Contact Sections
+   ========================= */
+.about {
+    text-align: center;
+    background-color: var(--bg-white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.about p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.contact label {
+    width: 100%;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+}
+
+.contact input[type="email"] {
+    flex: 1 1 250px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+}
+
+.contact button {
+    background-color: var(--primary);
+    color: var(--bg-white);
+    border: none;
+    padding: 0.78rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* =========================
+   7. Footer
+   ========================= */
+footer {
+    background-color: var(--secondary);
+    color: var(--bg-light);
+    padding: 2rem 5%;
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+footer p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.footer-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: var(--bg-white);
+    text-decoration: underline;
+}
+
+/* =========================
+   8. Mobile Responsiveness
+   ========================= */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.5rem 5%;
+        box-shadow: var(--shadow);
+    }
+
+    /* Shown when JS toggles the .active class */
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
